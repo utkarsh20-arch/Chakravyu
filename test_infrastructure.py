@@ -288,3 +288,60 @@ def test_spatial_exposure_pipeline_with_rainfall_join(tmp_path: Path):
 
     fmap = create_exposure_map(exp_gdf, tracks, generate_track_buffers(tracks))
     assert fmap is not None
+
+
+
+# ---------------------------------------------------------------------------
+# Phase 1.3: Infrastructure Dependency Graph Dataset Tests
+# ---------------------------------------------------------------------------
+
+def test_dependency_edges_referential_integrity_and_no_self_loops():
+    from src.modules.dependency_builder import EDGE_COLUMNS
+
+    edges_csv = PROCESSED_DIR / "dependency_edges.csv"
+    assert edges_csv.exists(), "Missing data/processed/dependency_edges.csv"
+
+    assets_df = pd.read_csv(ASSETS_CSV)
+    edges_df = pd.read_csv(edges_csv)
+
+    assert list(edges_df.columns) == EDGE_COLUMNS
+    assert len(edges_df) > 0
+    assert edges_df["edge_id"].is_unique
+
+    valid_ids = set(assets_df["asset_id"].astype(str))
+    assert set(edges_df["source_id"].astype(str)).issubset(valid_ids)
+    assert set(edges_df["target_id"].astype(str)).issubset(valid_ids)
+
+    # Zero self-loops
+    assert (edges_df["source_id"] != edges_df["target_id"]).all()
+
+    # Valid dependency types, distances, and weights
+    assert set(edges_df["dependency_type"].unique()).issubset(
+        {"power_supply", "water_supply", "telecom_backhaul", "transport_access"}
+    )
+    assert (edges_df["distance_km"] >= 0).all()
+    assert edges_df["criticality_weight"].between(0.0, 1.0, inclusive="right").all()
+
+
+def test_synthetic_dependency_builder_respects_radius_cutoff():
+    from shapely.geometry import Point
+    from src.modules.dependency_builder import build_dependency_edges
+
+    # Substation at (85.80, 19.80); Hospital 1 ~2 km away, Hospital 2 ~55 km away (> 15 km cutoff)
+    assets = gpd.GeoDataFrame(
+        [
+            {"asset_id": "POWR_0001", "asset_name": "Substation S1", "category": "Power Substations/Grids", "geometry": Point(85.80, 19.80)},
+            {"asset_id": "HOSP_0001", "asset_name": "Near Hospital", "category": "Hospitals/Healthcare", "geometry": Point(85.81, 19.81)},
+            {"asset_id": "HOSP_0002", "asset_name": "Far Hospital", "category": "Hospitals/Healthcare", "geometry": Point(85.80, 20.30)},
+        ],
+        geometry="geometry",
+        crs="EPSG:4326",
+    )
+
+    edges = build_dependency_edges(assets)
+    assert len(edges) == 1
+    assert edges.loc[0, "source_id"] == "POWR_0001"
+    assert edges.loc[0, "target_id"] == "HOSP_0001"
+    assert edges.loc[0, "dependency_type"] == "power_supply"
+    assert edges.loc[0, "distance_km"] < 15.0
+
