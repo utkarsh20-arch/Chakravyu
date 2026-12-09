@@ -290,6 +290,7 @@ def test_spatial_exposure_pipeline_with_rainfall_join(tmp_path: Path):
     assert fmap is not None
 
 
+
 # ---------------------------------------------------------------------------
 # Phase 1.3: Infrastructure Dependency Graph Dataset Tests
 # ---------------------------------------------------------------------------
@@ -343,3 +344,4 @@ def test_synthetic_dependency_builder_respects_radius_cutoff():
     assert edges.loc[0, "target_id"] == "HOSP_0001"
     assert edges.loc[0, "dependency_type"] == "power_supply"
     assert edges.loc[0, "distance_km"] < 15.0
+
