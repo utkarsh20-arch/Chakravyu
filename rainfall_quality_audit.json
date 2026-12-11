@@ -1,0 +1,17 @@
+{
+  "total_records": 20456,
+  "districts_covered": [
+    "Balasore",
+    "Bhadrak",
+    "Cuttack",
+    "Ganjam",
+    "Jagatsinghpur",
+    "Kendrapara",
+    "Khordha",
+    "Puri"
+  ],
+  "date_min": "2018-01-01",
+  "date_max": "2024-12-31",
+  "imputed_records": 0,
+  "negative_values_remaining": 0
+}
