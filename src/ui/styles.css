@@ -1,0 +1,72 @@
+/* Chakravyu Design System — Custom Streamlit CSS */
+
+.chakravyu-hero {
+    background: linear-gradient(135deg, #0b2545 0%, #134074 60%, #1d5d9b 100%);
+    color: #ffffff;
+    padding: 1.4rem 1.8rem;
+    border-radius: 12px;
+    margin-bottom: 1.2rem;
+    box-shadow: 0 4px 14px rgba(11, 37, 69, 0.18);
+}
+
+.chakravyu-hero h1 {
+    margin: 0 0 0.3rem 0;
+    font-size: 1.85rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.chakravyu-hero p {
+    margin: 0;
+    font-size: 0.98rem;
+    color: #dbeafe;
+}
+
+.epistemic-banner {
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    border-left: 5px solid #1f77b4;
+    background-color: #f0f7ff;
+    color: #0f172a;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+}
+
+.epistemic-banner.warning {
+    border-left-color: #d97706;
+    background-color: #fffbeb;
+}
+
+.epistemic-banner.alert {
+    border-left-color: #dc2626;
+    background-color: #fef2f2;
+}
+
+.kpi-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-top: 4px solid #134074;
+    border-radius: 10px;
+    padding: 0.9rem 1rem;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06);
+}
+
+.kpi-card .kpi-label {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #475569;
+    margin-bottom: 0.25rem;
+}
+
+.kpi-card .kpi-value {
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: #0b2545;
+}
+
+.kpi-card .kpi-sub {
+    font-size: 0.78rem;
+    color: #64748b;
+    margin-top: 0.15rem;
+}

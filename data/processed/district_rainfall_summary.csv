@@ -1,0 +1,9 @@
+district,total_days,mean_mm,median_mm,std_mm,skewness,p90_mm,p95_mm,p99_mm,max_mm,iqr_upper_mm,z_anomaly_days,iqr_anomaly_days,isoforest_anomaly_days,z_anomaly_rate_pct,rainfall_anomaly_flag,baseline_window
+Jagatsinghpur,2557,5.35,0.3,13.63,8.4,16.14,25.82,59.02,277.7,12.5,78,327,77,3.05,Elevated Extreme-Event Frequency,2018-01-01 to 2024-12-31 (7-Year Coastal Baseline)
+Khordha,2557,4.93,0.1,11.73,5.78,15.74,23.92,50.4,206.5,11.75,95,352,77,3.72,Elevated Extreme-Event Frequency,2018-01-01 to 2024-12-31 (7-Year Coastal Baseline)
+Kendrapara,2557,5.09,0.4,11.72,5.52,15.6,24.24,54.2,188.0,13.5,97,309,77,3.79,Elevated Extreme-Event Frequency,2018-01-01 to 2024-12-31 (7-Year Coastal Baseline)
+Bhadrak,2557,4.99,0.2,11.27,5.69,15.44,23.7,49.53,180.5,13.75,92,297,77,3.6,Elevated Extreme-Event Frequency,2018-01-01 to 2024-12-31 (7-Year Coastal Baseline)
+Cuttack,2557,4.94,0.1,11.18,5.23,15.64,23.26,51.19,167.4,13.0,99,315,77,3.87,Elevated Extreme-Event Frequency,2018-01-01 to 2024-12-31 (7-Year Coastal Baseline)
+Ganjam,2557,4.39,0.2,10.85,5.6,13.34,21.8,52.59,164.2,9.0,98,372,77,3.83,Elevated Extreme-Event Frequency,2018-01-01 to 2024-12-31 (7-Year Coastal Baseline)
+Puri,2557,4.88,0.2,11.93,5.45,15.3,26.12,52.51,157.8,10.0,109,376,77,4.26,High Extreme-Event Frequency,2018-01-01 to 2024-12-31 (7-Year Coastal Baseline)
+Balasore,2557,4.66,0.2,10.36,4.47,14.04,23.42,46.89,110.4,11.75,114,316,77,4.46,High Extreme-Event Frequency,2018-01-01 to 2024-12-31 (7-Year Coastal Baseline)

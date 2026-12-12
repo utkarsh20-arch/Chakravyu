@@ -12,7 +12,7 @@ def test_network_topology():
     )
 
     edges_df = pd.read_csv(
-        "dependency_edges.csv"
+        "data/processed/dependency_edges.csv"
     )
 
     G = load_dependency_graph(nodes_df, edges_df)

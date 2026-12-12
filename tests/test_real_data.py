@@ -15,7 +15,7 @@ def test_real_infrastructure_cascade():
     )
 
     edges_df = pd.read_csv(
-        "dependency_edges.csv"
+        "data/processed/dependency_edges.csv"
     )
 
     # Step 2: Validate infrastructure identifiers

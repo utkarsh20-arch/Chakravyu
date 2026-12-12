@@ -11,7 +11,7 @@ def test_real_graph_structure():
     )
 
     edges_df = pd.read_csv(
-        "dependency_edges.csv"
+        "data/processed/dependency_edges.csv"
     )
 
     graph = load_dependency_graph(
