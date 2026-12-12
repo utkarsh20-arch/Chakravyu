@@ -5,12 +5,13 @@ from collections import deque
 import networkx as nx
 
 
+
 def load_dependency_graph(
     nodes_df,
     edges_df,
-    node_id_col="node_id",
-    source_col="source",
-    target_col="target",
+    node_id_col="asset_id",
+    source_col="source_id",
+    target_col="target_id",
 ):
     """
     Build a directed infrastructure dependency graph.
@@ -19,6 +20,39 @@ def load_dependency_graph(
     """
 
     G = nx.DiGraph()
+
+    # Add infrastructure assets as graph nodes
+    for _, row in nodes_df.iterrows():
+
+        node_id = row[node_id_col]
+
+        G.add_node(
+            node_id,
+            name=row.get("asset_name", str(node_id)),
+            category=row.get("category", "Unknown"),
+            district=row.get("district", "Unknown"),
+            capacity_tier=row.get("capacity_tier", "Unknown"),
+            latitude=row.get("latitude"),
+            longitude=row.get("longitude"),
+        )
+
+    # Add infrastructure dependencies as directed edges
+    for _, row in edges_df.iterrows():
+
+        source = row[source_col]
+        target = row[target_col]
+
+        G.add_edge(
+            source,
+            target,
+            dependency_type=row.get("dependency_type", "Unknown"),
+            criticality_weight=float(
+                row.get("criticality_weight", 1.0)
+            ),
+            distance_km=float(row.get("distance_km", 0.0)),
+        )
+
+    return G 
 
     # Add infrastructure nodes
     for _, row in nodes_df.iterrows():
