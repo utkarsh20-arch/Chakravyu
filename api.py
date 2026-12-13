@@ -16,7 +16,7 @@ from src.modules.scenario_comparator import compare_scenarios
 
 PROJECT_ROOT = Path(__file__).resolve().parent
 PROCESSED_DIR = PROJECT_ROOT / "data" / "processed"
-FRONTEND_DIST = PROJECT_ROOT / "code" / "dist"
+FRONTEND_DIST = PROJECT_ROOT / "frontend" / "dist"
 
 app = FastAPI(title="Chakravyu API")
 

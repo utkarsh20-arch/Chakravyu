@@ -110,12 +110,18 @@ uvicorn api:app --reload --port 8000
 
 ```powershell
 # Terminal 2: React development server
-cd code
+cd frontend
 corepack pnpm install --frozen-lockfile
 corepack pnpm dev
 ```
 
-Open `http://localhost:8443`. For a single-process preview, build React with `corepack pnpm build` inside `code`, then start FastAPI; it serves `code/dist` when that directory exists. Restart FastAPI after regenerating the dependency datasets so its cached graph is refreshed.
+Open `http://localhost:8443`. For a single-process preview, build React with `corepack pnpm build` inside `frontend`, then start FastAPI; it serves `frontend/dist` when that directory exists. Restart FastAPI after regenerating the dependency datasets so its cached graph is refreshed.
+
+### Deploy the React dashboard
+
+The root `Dockerfile` builds the React app and runs it with FastAPI in one service. To deploy on Render, create a **Web Service**, connect this repository, select the branch to deploy, and choose the Docker runtime. Render will use the root `Dockerfile` and provide the `PORT` environment variable automatically. The frontend and `/api` endpoints are served from the same origin; no separate static-site service or CORS configuration is needed.
+
+The service uses the committed files in `data/processed/`. Check `/api/dashboard` after deployment; it should return the dashboard data. The existing Streamlit app can continue to be deployed separately through Streamlit Community Cloud.
 
 ---
 
